@@ -146,3 +146,4 @@ describe("Client Auth Token & Next.js Middleware Integration Suite", () => {
     assert.equal(sanitizeRedirect("/mosques/123/money"), true);
   });
 });
+
