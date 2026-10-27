@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { apiClient, setUnauthorizedHandler } from "@/lib/api-client";
+import { setAuthToken, clearAuthTokens } from "@/lib/auth-token";
 import { AuthMeData, LoginResponseData, PublicUser, UserMembership } from "@/types/auth";
 import { Role } from "@/types/api";
 
@@ -52,6 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     setUnauthorizedHandler(() => {
+      clearAuthTokens();
       setUser(null);
       setMemberships([]);
       setActiveMosqueId(null);
@@ -80,6 +82,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       identifier,
       password,
     });
+    // Immediately persist token for Next.js middleware and API authorization
+    if (data.accessToken) {
+      setAuthToken(data.accessToken, data.refreshToken);
+    }
     setUser(data.user);
     setActiveMosqueId(data.activeMosqueId);
     setRole(data.role);
@@ -93,6 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await apiClient.post("/auth/logout");
     } finally {
+      clearAuthTokens();
       setUser(null);
       setMemberships([]);
       setActiveMosqueId(null);
