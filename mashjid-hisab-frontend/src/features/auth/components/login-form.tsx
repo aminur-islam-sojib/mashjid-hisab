@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { LogIn, ArrowRight, Loader2, AlertCircle } from "lucide-react";
+import { LogIn, ArrowRight, Loader2, AlertCircle, ChevronDown } from "lucide-react";
 import { MosqueLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,18 +16,65 @@ import { loginSchema, LoginFormData } from "../validation";
 import { ApiError } from "@/lib/api-client";
 import { getRoleHome } from "@/lib/roles";
 
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "Demo@1234";
+
+const DEMO_ROLES = [
+  {
+    key: "SUPER_ADMIN",
+    label: "Super Admin",
+    email: "superadmin@demo.local",
+    description: "Platform-wide access across all mosques",
+  },
+  {
+    key: "MOSQUE_ADMIN",
+    label: "Mosque Admin",
+    email: "admin@demo.local",
+    description: "Full mosque management, audit logs & settings",
+  },
+  {
+    key: "TREASURER",
+    label: "Treasurer",
+    email: "treasurer@demo.local",
+    description: "Accounts, approvals, transfers & reports",
+  },
+  {
+    key: "STAFF",
+    label: "Staff",
+    email: "staff@demo.local",
+    description: "Daily donations, collections & expense entry",
+  },
+  {
+    key: "COMMITTEE_MEMBER",
+    label: "Committee Member",
+    email: "committee@demo.local",
+    description: "Oversight view, members & financial reports",
+  },
+  {
+    key: "MEMBER",
+    label: "Member",
+    email: "member@demo.local",
+    description: "Personal giving history & pledges",
+  },
+] as const;
+
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get("redirect");
   const { login } = useAuth();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isDemoLoading, setIsDemoLoading] = React.useState(false);
+  const [selectedDemoRole, setSelectedDemoRole] = React.useState<string>("MOSQUE_ADMIN");
   const [accountError, setAccountError] = React.useState<{ title: string; message: string } | null>(null);
+
+  const activeDemoRole =
+    DEMO_ROLES.find((r) => r.key === selectedDemoRole) ?? DEMO_ROLES[1];
 
   const {
     register,
     handleSubmit,
     setError,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -37,11 +84,15 @@ export function LoginForm() {
     },
   });
 
-  const onSubmit = async (data: LoginFormData) => {
-    setIsSubmitting(true);
+  const performLogin = async (identifier: string, password: string, mode: "form" | "demo") => {
+    if (mode === "demo") {
+      setIsDemoLoading(true);
+    } else {
+      setIsSubmitting(true);
+    }
     setAccountError(null);
     try {
-      const result = await login(data.identifier, data.password);
+      const result = await login(identifier, password);
       toast.success("Welcome back!", {
         description: `Logged in as ${result.user.name}`,
       });
@@ -91,8 +142,21 @@ export function LoginForm() {
       }
     } finally {
       setIsSubmitting(false);
+      setIsDemoLoading(false);
     }
   };
+
+  const onSubmit = async (data: LoginFormData) => {
+    await performLogin(data.identifier, data.password, "form");
+  };
+
+  const handleDemoLogin = async () => {
+    setValue("identifier", activeDemoRole.email, { shouldValidate: true });
+    setValue("password", DEMO_PASSWORD, { shouldValidate: true });
+    await performLogin(activeDemoRole.email, DEMO_PASSWORD, "demo");
+  };
+
+  const isBusy = isSubmitting || isDemoLoading;
 
   return (
     <div className="w-full max-w-md mx-auto p-4">
@@ -132,7 +196,7 @@ export function LoginForm() {
               type="text"
               autoComplete="username"
               placeholder="e.g. imam@mosque.org or +8801712345678"
-              disabled={isSubmitting}
+              disabled={isBusy}
             />
             {errors.identifier && (
               <p className="text-xs text-destructive mt-1 font-medium">
@@ -158,7 +222,7 @@ export function LoginForm() {
               type="password"
               autoComplete="current-password"
               placeholder="••••••••"
-              disabled={isSubmitting}
+              disabled={isBusy}
             />
             {errors.password && (
               <p className="text-xs text-destructive mt-1 font-medium">
@@ -170,7 +234,7 @@ export function LoginForm() {
           <Button
             type="submit"
             className="w-full h-10 mt-2 font-semibold text-sm gap-2"
-            disabled={isSubmitting}
+            disabled={isBusy}
           >
             {isSubmitting ? (
               <>
@@ -185,6 +249,59 @@ export function LoginForm() {
             )}
           </Button>
         </form>
+
+        {/* Showcase Demo Access */}
+        <div className="mt-6 pt-6 border-t border-border/80">
+          <p className="text-xs font-semibold text-foreground mb-1">
+            Explore Demo by Role
+          </p>
+          <p className="text-[11px] text-muted-foreground mb-3">
+            Pick a role to sign in instantly and preview the showcase app.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-2">
+            <div className="relative flex-1">
+              <select
+                aria-label="Select demo role"
+                value={selectedDemoRole}
+                onChange={(e) => setSelectedDemoRole(e.target.value)}
+                disabled={isBusy}
+                className="w-full h-10 appearance-none rounded-lg border border-input bg-background px-3 pr-9 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {DEMO_ROLES.map((r) => (
+                  <option key={r.key} value={r.key}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleDemoLogin}
+              disabled={isBusy}
+              className="h-10 px-4 font-semibold text-sm gap-2 shrink-0"
+            >
+              {isDemoLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Signing in...
+                </>
+              ) : (
+                <>
+                  <LogIn className="w-4 h-4" />
+                  Demo Login
+                </>
+              )}
+            </Button>
+          </div>
+
+          <p className="text-[11px] text-muted-foreground mt-2">
+            {activeDemoRole.description} ({activeDemoRole.email})
+          </p>
+        </div>
 
         {/* Bottom register link */}
         <div className="mt-6 pt-6 border-t border-border/80 text-center">
