@@ -11,8 +11,6 @@
 //      - `req.cookies.accessToken`
 //      - `req.cookies.access_token`
 //      - `req.cookies.token`
-//  • Query parameters (great for SSE, WebSockets, downloads):
-//      - `?token=<token>`, `?accessToken=<token>`, `?access_token=<token>`
 // ---------------------------------------------------------------------------
 
 import type { Request, Response, NextFunction } from "express";
@@ -27,7 +25,6 @@ import { Role, UserStatus } from "../../generated/prisma/client.js";
  * 1. Authorization header (with or without 'Bearer' / 'JWT' / 'Token' prefix)
  * 2. Cookies (accessToken, access_token, token)
  * 3. Custom headers (x-access-token, access-token, token)
- * 4. Query parameters (token, accessToken, access_token)
  */
 export function extractAccessToken(req: Request): string | null {
   // 1. Authorization header
@@ -80,16 +77,6 @@ export function extractAccessToken(req: Request): string | null {
     return trimmed;
   }
 
-  // 4. Query string parameter fallback (e.g. EventSource / SSE / file export)
-  const query = req.query as Record<string, unknown> | undefined;
-  if (query) {
-    const queryToken =
-      query.token || query.accessToken || query.access_token;
-    if (typeof queryToken === "string" && queryToken.trim()) {
-      return queryToken.trim();
-    }
-  }
-
   return null;
 }
 
@@ -133,7 +120,7 @@ export function isAllowedWhenPasswordChangeRequired(req: Request): boolean {
 
 /**
  * Strict authentication middleware.
- * Verifies access token from headers, cookies, or query parameters.
+ * Verifies access token from Authorization headers, custom headers, or cookies.
  * Populates `req.user` with AccessTokenPayload.
  * Enforces mandatory password change restriction when mustChangePassword === true.
  */
@@ -146,7 +133,7 @@ export function authenticate(
 
   if (!token) {
     throw HttpError.unauthorized(
-      "Authentication required. No access token provided in headers, cookies, or query parameters.",
+      "Authentication required. No access token provided in headers or cookies.",
       "AUTH_UNAUTHORIZED",
     );
   }
