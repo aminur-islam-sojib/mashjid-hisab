@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main, features]
+  pull_request:
+    branches: [main, features]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (Prisma + Typecheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mashjid-hisab-backend
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/mashjid_hisab?schema=public
+      JWT_ACCESS_SECRET: ci-access-secret-not-for-production
+      JWT_REFRESH_SECRET: ci-refresh-secret-not-for-production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mashjid-hisab-backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Prisma schema
+        run: npx prisma validate
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Typecheck
+        run: npm run typecheck
+
+  frontend:
+    name: Frontend (Lint + Typecheck + Tests + Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mashjid-hisab-frontend
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:5000/api
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mashjid-hisab-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build Next.js
+        run: npm run build
+
+  docker:
+    name: Docker Build Check
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./mashjid-hisab-backend
+          file: ./mashjid-hisab-backend/Dockerfile
+          push: false
+          tags: mashjid-hisab-backend:ci
+
+      - name: Build frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./mashjid-hisab-frontend
+          file: ./mashjid-hisab-frontend/Dockerfile
+          push: false
+          build-args: |
+            NEXT_PUBLIC_API_URL=http://localhost:5000/api
+          tags: mashjid-hisab-frontend:ci

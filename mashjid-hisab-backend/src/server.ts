@@ -3,9 +3,9 @@ if (typeof net.setDefaultAutoSelectFamily === "function") {
   net.setDefaultAutoSelectFamily(false);
 }
 
-import app from "./app";
-import config from "./config";
-import { prisma } from "./lib/prisma";
+import app from "./app.js";
+import config from "./config/index.js";
+import { prisma } from "./lib/prisma.js";
 import "dotenv/config";
 
 const PORT =  config.PORT
