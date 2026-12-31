@@ -6,16 +6,15 @@ import { useRouter } from "next/navigation";
 import {
   Globe,
   ShieldCheck,
-  CheckCircle2,
   ExternalLink,
-  ArrowRight,
   Search,
-  Lock,
-  PiggyBank,
   Landmark,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+
+const DEMO_MOSQUE_PATH = "/m/baitun-noor-demo";
+const DEMO_RECEIPT_CODE = "DEMO-VERIFY-0001";
 
 export function MarketingTransparencySpotlight() {
   const router = useRouter();
@@ -30,140 +29,131 @@ export function MarketingTransparencySpotlight() {
   };
 
   return (
-    <section id="transparency" className="py-20 sm:py-28 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs uppercase tracking-widest font-bold text-primary">
-            Radical Openness
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground">
-            Inspire Community Generosity Through Transparency
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            When donors see exactly where their contributions go, giving flourishes. Provide your
-            congregation with public transparency pages and instant receipt authentication.
-          </p>
-        </div>
+    <section
+      id="transparency"
+      className="relative overflow-hidden py-16 sm:py-24 bg-[#eff7f3] dark:bg-secondary/20 border-y border-[#dbeae2] dark:border-border/50"
+    >
+      {/* Subtle mosque skyline silhouette accent at bottom-left */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 160"
+        className="pointer-events-none absolute bottom-0 left-0 w-96 sm:w-[460px] text-[#cfe4da]/60 dark:text-emerald-950/50 fill-current"
+      >
+        <path d="M0 160V115h45V78l8-28 8 28v37h34V92c0-26 18-46 42-52 24 6 42 26 42 52v23h28V68l6-22 6 22v47h38V95c0-20 14-35 32-40 18 5 32 20 32 40v20h40v45H0z" />
+      </svg>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-14">
-          {/* Left Column: Public Transparency Portal Feature */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl border border-border/80 bg-card shadow-sm space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-border/60">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                    <Globe className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-foreground">
-                      Public Transparency Showcase
-                    </h3>
-                    <p className="text-xs text-muted-foreground">
-                      Live public link for your congregation
-                    </p>
-                  </div>
-                </div>
-                <Link href="/m/baitul-hikmah-rep-821540" target="_blank">
-                  <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-                    <span>View Live Demo</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="space-y-4 text-xs sm:text-sm text-foreground/80 leading-relaxed">
-                <p>
-                  Every mosque on the platform receives a dedicated, mobile-friendly public link:
-                </p>
-                <div className="px-3.5 py-2.5 rounded-lg bg-secondary/50 border border-primary/20 font-mono text-xs text-primary flex items-center justify-between">
-                  <span>https://mosquemanagement.org/m/your-mosque-slug</span>
-                  <span className="text-[10px] font-sans font-semibold uppercase px-2 py-0.5 rounded bg-primary text-primary-foreground">
-                    Public Read-Only
-                  </span>
-                </div>
-                <p>
-                  Donors can see overall fund balances, active campaign milestones, and month-by-month
-                  treasury summaries. All sensitive personal contact information and private donor identities
-                  remain strictly protected.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-border/60 grid grid-cols-2 gap-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span>Real-time Fund Allocation</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span>Zero Donor Privacy Exposure</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span>Shareable on WhatsApp & SMS</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span>Customizable by Mosque Admin</span>
-                </div>
-              </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left Copy */}
+          <div className="lg:col-span-5 space-y-4">
+            <span className="text-xs uppercase tracking-widest font-bold text-primary">
+              Public Transparency
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground leading-tight">
+              Inspire Trust With Live Portals &amp; Verified Receipts
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Every mosque receives a read-only public transparency page and anti-tamper receipt
+              verification—so donors always know their contribution reached its intended fund.
+            </p>
+            <div className="pt-2">
+              <Link href={DEMO_MOSQUE_PATH} target="_blank">
+                <Button className="rounded-full bg-[#065a42] hover:bg-[#044734] text-white gap-2 px-6">
+                  <span>Open Demo Transparency Portal</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Button>
+              </Link>
             </div>
           </div>
 
-          {/* Right Column: Instant Receipt Authentication Widget */}
-          <div className="lg:col-span-5">
-            <Card className="p-6 sm:p-8 bg-card border-primary/30 shadow-md space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center">
+          {/* Right: Two Floating Cards matching mockup */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+            {/* Card 1: Receipt Verifier */}
+            <Card className="p-6 bg-card border-border/80 shadow-lg rounded-3xl flex flex-col justify-between gap-5 sm:-translate-y-2">
+              <div className="space-y-3 text-center">
+                <div className="mx-auto w-11 h-11 rounded-full bg-[#065a42] text-white flex items-center justify-center shadow-sm">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-foreground">
-                    Verify a Donor Receipt
+                  <h3 className="text-base font-bold font-heading text-foreground">
+                    Verify a Receipt
                   </h3>
-                  <p className="text-xs text-muted-foreground">
-                    Instant anti-tamper receipt authentication
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Authenticate any donation code against the ledger.
                   </p>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Every digital receipt generated by Mosque Management comes with a secure verification
-                code. Donors, auditors, and community members can verify receipt authenticity
-                directly online:
-              </p>
-
               <form onSubmit={handleVerifySubmit} className="space-y-3">
-                <div className="space-y-1.5">
-                  <label htmlFor="receipt-input" className="text-xs font-semibold text-foreground">
-                    Enter Verification Code:
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="receipt-input"
-                      type="text"
-                      value={receiptCode}
-                      onChange={(e) => setReceiptCode(e.target.value)}
-                      placeholder="e.g. REC-2026-X892"
-                      className="w-full h-10 pl-3.5 pr-10 rounded-xl border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-mono"
-                    />
-                    <Search className="w-4 h-4 text-muted-foreground absolute right-3.5 top-3 pointer-events-none" />
-                  </div>
+                <div className="relative">
+                  <input
+                    id="receipt-input"
+                    type="text"
+                    value={receiptCode}
+                    onChange={(e) => setReceiptCode(e.target.value)}
+                    placeholder={`e.g. ${DEMO_RECEIPT_CODE}`}
+                    className="w-full h-10 pl-3.5 pr-9 rounded-xl border border-border bg-background text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-mono"
+                  />
+                  <Search className="w-4 h-4 text-muted-foreground absolute right-3 top-3 pointer-events-none" />
                 </div>
-
+                <div className="text-[11px] text-muted-foreground text-center">
+                  Sample:{" "}
+                  <button
+                    type="button"
+                    onClick={() => setReceiptCode(DEMO_RECEIPT_CODE)}
+                    className="font-mono text-primary hover:underline cursor-pointer"
+                  >
+                    {DEMO_RECEIPT_CODE}
+                  </button>
+                </div>
                 <Button
                   type="submit"
-                  className="w-full h-10 gap-2 font-semibold justify-center"
+                  className="w-full rounded-full bg-[#065a42] hover:bg-[#044734] text-white h-9 text-xs font-semibold"
                   disabled={!receiptCode.trim()}
                 >
-                  <ShieldCheck className="w-4 h-4" />
                   Verify Official Receipt
                 </Button>
               </form>
+            </Card>
 
-              <p className="text-[11px] text-muted-foreground text-center">
-                Guarantees that your donation was recorded in the master ledger and has not been
-                falsified or duplicated.
-              </p>
+            {/* Card 2: Public Portal Preview */}
+            <Card className="p-6 bg-card border-border/80 shadow-lg rounded-3xl flex flex-col justify-between gap-5 sm:translate-y-2">
+              <div className="space-y-3 text-center">
+                <div className="mx-auto w-11 h-11 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center">
+                  <Landmark className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold font-heading text-foreground">
+                    Live Public Portal
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Shareable read-only financial summary for your congregation.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="px-3 py-2 rounded-lg bg-[#eff7f3] dark:bg-secondary/40 border border-primary/15 font-mono text-[11px] text-primary flex items-center justify-between gap-2">
+                  <span className="truncate">{DEMO_MOSQUE_PATH}</span>
+                  <Globe className="w-3.5 h-3.5 shrink-0" />
+                </div>
+                <div className="h-2 rounded-full bg-muted overflow-hidden">
+                  <div className="h-full w-3/4 rounded-full bg-[#065a42] dark:bg-emerald-500" />
+                </div>
+                <p className="text-[11px] text-muted-foreground text-center">
+                  Zero private donor or contact details exposed
+                </p>
+              </div>
+
+              <Link href={DEMO_MOSQUE_PATH} target="_blank" className="block">
+                <Button
+                  variant="outline"
+                  className="w-full rounded-full h-9 text-xs font-semibold gap-1.5"
+                >
+                  <span>View Live Demo</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Button>
+              </Link>
             </Card>
           </div>
         </div>
@@ -171,4 +161,3 @@ export function MarketingTransparencySpotlight() {
     </section>
   );
 }
-
