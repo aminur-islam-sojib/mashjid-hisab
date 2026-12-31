@@ -1389,10 +1389,7 @@ export async function rejectTransaction(
       },
     });
 
-    const notificationMessage = `Your donation entry for ${updated.amount} poisha was rejected: ${input.reason}`;
-    console.log(
-      `🔔 [NOTIFICATION DISPATCHED] To User: ${updated.createdBy?.email ?? updated.createdById} — ${notificationMessage}`,
-    );
+    // TODO: Wire real notification delivery for rejected donation entries.
 
     await recordAuditLog(prisma, {
       mosqueId: resolvedMosqueId,
@@ -1493,10 +1490,7 @@ export async function rejectTransaction(
       },
     });
 
-    const notificationMessage = `Your expense entry to '${updated.payee}' for ${updated.amount} poisha was rejected: ${input.reason}`;
-    console.log(
-      `🔔 [NOTIFICATION DISPATCHED] To User: ${updated.createdBy?.email ?? updated.createdById} — ${notificationMessage}`,
-    );
+    // TODO: Wire real notification delivery for rejected expense entries.
 
     await recordAuditLog(prisma, {
       mosqueId: resolvedMosqueId,

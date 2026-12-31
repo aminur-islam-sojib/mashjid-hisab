@@ -14,8 +14,13 @@ RUN npx prisma generate
 # Copy application source code
 COPY . .
 
-# Ensure upload directory exists
-RUN mkdir -p uploads
+# Create non-root user and ensure upload directory is writable
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 appuser && \
+    mkdir -p uploads && \
+    chown -R appuser:nodejs /app
+
+USER appuser
 
 EXPOSE 5000 10000
 

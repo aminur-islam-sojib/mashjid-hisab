@@ -26,7 +26,7 @@ function RouteGuardFallback() {
   );
 }
 
-export function MosqueRouteGuard() {
+export function MosqueRouteGuard({ children }: MosqueRouteGuardProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -89,7 +89,7 @@ export function MosqueRouteGuard() {
   }, [isAuthLoading, isAllowed, mosqueId, activeRole, pathname, router, currentMembership]);
 
   if (isAuthLoading) {
-    return null;
+    return <RouteGuardFallback />;
   }
 
   // 1. Explicit Suspended Membership Screen
@@ -210,6 +210,6 @@ export function MosqueRouteGuard() {
     );
   }
 
-  return null;
+  return <>{children}</>;
 }
 

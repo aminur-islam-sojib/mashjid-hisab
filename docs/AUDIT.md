@@ -4,6 +4,8 @@
 **Audit Date:** October 11, 2026  
 **Auditor:** Antigravity System Architect  
 
+> **Status update (2026-12-31, branch `features` @ `e0bac16` + Phase 1–3 patches):** Items T01–T04 and T06 are now implemented. Current test suite contains **49 backend tests (11 files)** and **22 frontend tests (5 files)**. Idempotency middleware is active on financial POST routes. Security/hardening patches have addressed CORS allowlist, auth rate limiting, `nodemailer` SMTP wiring, `docker-compose.yml` required secrets, query-string JWT removal, `MosqueRouteGuard` wrapping, debug log cleanup, backend non-root Docker user, graceful shutdown, `public/mockup.html` removal, and GitHub Actions CI. Remaining open schema/safety items: Prisma `onDelete: Cascade -> Restrict`, composite indexes, soft deletes on `Membership`/`FamilyMember`, and pagination on unbounded list endpoints.
+
 ---
 
 ## 1. Folder Structure and Routing Map
