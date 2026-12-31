@@ -1,5 +1,8 @@
+"use client";
+
 import * as React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   Users,
   TrendingUp,
@@ -8,6 +11,13 @@ import {
   Receipt,
   ShieldCheck,
 } from "lucide-react";
+import {
+  EASE_CALM,
+  VIEWPORT_ONCE,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "./motion-primitives";
 
 const FEATURES = [
   {
@@ -62,7 +72,7 @@ export function MarketingFeatures() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Heading + 3x2 Compact Icon Cards */}
           <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-3 max-w-xl">
+            <Reveal className="space-y-3 max-w-xl">
               <span className="text-xs uppercase tracking-widest font-bold text-primary">
                 Purpose-Built For Masjids
               </span>
@@ -73,42 +83,48 @@ export function MarketingFeatures() {
                 Designed around Islamic governance, cash custody, restricted charity funds, and
                 community trust.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <StaggerGroup
+              stagger={0.07}
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"
+            >
               {FEATURES.map((feat) => {
                 const Icon = feat.icon;
                 return (
-                  <div
-                    key={feat.title}
-                    className="group p-5 rounded-2xl bg-card border border-border/70 shadow-xs hover:shadow-md hover:border-primary/35 transition-all duration-200 flex flex-col items-start gap-3"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center group-hover:bg-[#065a42] group-hover:text-white transition-colors">
-                      <Icon className="w-5 h-5" />
+                  <StaggerItem key={feat.title}>
+                    <div className="group h-full p-5 rounded-2xl bg-card border border-border/70 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-primary/35 transition-all duration-200 flex flex-col items-start gap-3">
+                      <div className="w-11 h-11 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center group-hover:bg-[#065a42] group-hover:text-white transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-bold font-heading text-foreground">
+                          {feat.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {feat.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-bold font-heading text-foreground">
-                        {feat.title}
-                      </h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        {feat.description}
-                      </p>
-                    </div>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
 
           {/* Right: Pointed-Arch Framed Mosque Visual */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.65, delay: 0.1, ease: EASE_CALM }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
             <div className="relative w-full max-w-md aspect-[4/4.3]">
-              {/* Soft outer mint arch halo */}
               <div
                 aria-hidden="true"
                 className="absolute -inset-3 rounded-t-[240px] rounded-b-[48px] bg-gradient-to-b from-[#dcece4] to-transparent dark:from-emerald-950/50 dark:to-transparent"
               />
-              {/* Main arched photo container */}
               <div className="relative w-full h-full overflow-hidden rounded-t-[220px] rounded-b-[36px] border border-[#cde0d6] dark:border-emerald-900/50 shadow-lg bg-[#e8f2ec] dark:bg-card">
                 <Image
                   src="/images/hero-mosque-bg.png"
@@ -122,13 +138,12 @@ export function MarketingFeatures() {
                   className="absolute inset-0 bg-gradient-to-t from-[#065a42]/20 via-transparent to-transparent"
                 />
               </div>
-              {/* Subtle geometric star accent */}
               <div
                 aria-hidden="true"
                 className="absolute -top-2 right-6 w-8 h-8 rotate-45 rounded-xs bg-[#dcece4]/90 dark:bg-emerald-900/50 border border-[#c2dcd0]/70 dark:border-emerald-800/60"
               />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
