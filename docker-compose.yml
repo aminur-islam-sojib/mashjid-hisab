@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
       POSTGRES_DB: ${POSTGRES_DB:-mashjid_hisab}
     ports:
       - "${POSTGRES_PORT:-5433}:5432"
@@ -33,16 +33,20 @@ services:
       PORT: 5000
       APP_URL: ${APP_URL:-http://localhost:5000}
       CLIENT_URL: ${CLIENT_URL:-http://localhost:3000}
-      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/mashjid_hisab?schema=public}
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-c8e9b01234567890abcdef01234567890abcdef01234567890abcdef01234567}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-d9f0a1234567890abcdef01234567890abcdef01234567890abcdef01234567}
-      JWT_SECRET: ${JWT_SECRET:-ea01b234567890abcdef01234567890abcdef01234567890abcdef01234567}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET must be set in .env}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET must be set in .env}
       JWT_ACCESS_EXPIRES_IN: 15m
       JWT_ACCESS_EXPIRES_IN_MS: 900000
       JWT_REFRESH_EXPIRES_IN_MS: 604800000
       BCRYPT_ROUNDS: 12
       EMAIL_VERIFY_TOKEN_TTL_MS: 86400000
       PASSWORD_RESET_TOKEN_TTL_MS: 3600000
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@mashjid-hisab.com}
     ports:
       - "5000:5000"
     volumes:
@@ -55,7 +59,8 @@ services:
       context: ./mashjid-hisab-frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+        BACKEND_ORIGIN: ${BACKEND_ORIGIN:-http://backend:5000}
     container_name: mashjid-frontend
     restart: unless-stopped
     depends_on:
@@ -63,7 +68,8 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+      BACKEND_ORIGIN: ${BACKEND_ORIGIN:-http://backend:5000}
     ports:
       - "3000:3000"
     networks:

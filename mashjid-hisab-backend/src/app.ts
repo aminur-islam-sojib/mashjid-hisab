@@ -8,6 +8,7 @@ import { globalErrorHandler } from "./middlewares/globalErrorHandler.js";
 import { notFound } from "./middlewares/notFound.js";
 
 const app: Application = express();
+app.set("trust proxy", 1);
 
 // ---------------------------------------------------------------------------
 // BigInt JSON serialization patch — converts minor unit poisha to string
@@ -23,32 +24,33 @@ app.use(express.json({ limit: "15mb" }));
 app.use(express.urlencoded({ extended: true, limit: "15mb" }));
 app.use(cookieParser());
 
-const allowedOrigins: string[] = [
-  config.CLIENT_URL,
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-];
+const isDev = config.NODE_ENV !== "production";
+const configuredOrigins = config.CLIENT_URL
+  .split(",")
+  .map((url) => url.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
 
-if (config.CLIENT_URL && config.CLIENT_URL.includes(",")) {
-  config.CLIENT_URL.split(",").forEach((url) => allowedOrigins.push(url.trim()));
-}
+const allowedOrigins = new Set<string>([
+  ...configuredOrigins,
+  ...(isDev ? ["http://localhost:3000", "http://127.0.0.1:3000"] : []),
+]);
+
+// Optional: allow ONLY your own Vercel preview deployments via env regex, e.g.
+// CORS_PREVIEW_ORIGIN_REGEX=^https://mashjid-hisab-[a-z0-9-]+\.vercel\.app$
+const previewOriginRegex = process.env["CORS_PREVIEW_ORIGIN_REGEX"]
+  ? new RegExp(process.env["CORS_PREVIEW_ORIGIN_REGEX"])
+  : null;
 
 app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
-      try {
-        const parsed = new URL(origin);
-        if (
-          allowedOrigins.includes(origin) ||
-          parsed.hostname.endsWith(".vercel.app") ||
-          parsed.hostname === "localhost" ||
-          parsed.hostname === "127.0.0.1"
-        ) {
-          return callback(null, true);
-        }
-      } catch {
-        // Ignore parsing errors
+      const normalized = origin.replace(/\/+$/, "");
+      if (
+        allowedOrigins.has(normalized) ||
+        (previewOriginRegex && previewOriginRegex.test(normalized))
+      ) {
+        return callback(null, true);
       }
       return callback(null, false);
     },

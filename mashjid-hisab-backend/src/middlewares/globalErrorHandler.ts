@@ -76,7 +76,7 @@ export function globalErrorHandler(
       success: false,
       error: {
         code: "FILE_TOO_LARGE",
-        message: "Payload too large: exceeds maximum allowed file size limit of 5MB.",
+        message: "Payload too large: exceeds maximum allowed request body size limit of 15MB.",
         details: null,
       },
     });

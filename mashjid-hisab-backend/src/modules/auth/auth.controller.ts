@@ -21,6 +21,11 @@ import {
   clearAuthCookies,
 } from "../../utils/cookie.js";
 import config from "../../config/index.js";
+import {
+  getPrimaryClientUrl,
+  sendPasswordResetEmail,
+  sendVerificationEmail,
+} from "../../utils/mailer.js";
 import { HttpError } from "../../errors/HttpError.js";
 import {
   validateRegisterInput,
@@ -93,8 +98,14 @@ export const register = catchAsync(async (req: Request, res: Response) => {
   setAccessTokenCookie(res, result.accessToken);
   setRefreshTokenCookie(res, result.refreshToken);
 
-  // In development, log the simulated email to console and provide token in response
-  const verifyUrl = `${config.CLIENT_URL}/verify-email?token=${result.emailVerifyToken}`;
+  const verifyUrl = `${getPrimaryClientUrl()}/verify-email?token=${result.emailVerifyToken}`;
+  if (result.user.email) {
+    sendVerificationEmail(result.user.email, verifyUrl).catch((err) => {
+      console.error("[Mailer] Failed to send verification email:", err);
+    });
+  }
+
+  // In development, also log the simulated email to console
   if (config.NODE_ENV === "development") {
     console.log(`\n============================================================`);
     console.log(`📨 [DEV EMAIL SIMULATOR] Email Verification`);
@@ -228,7 +239,10 @@ export const forgotPassword = catchAsync(async (req: Request, res: Response) => 
 
   let devMeta: Record<string, unknown> | undefined;
   if (rawToken) {
-    const resetUrl = `${config.CLIENT_URL}/reset-password?token=${rawToken}`;
+    const resetUrl = `${getPrimaryClientUrl()}/reset-password?token=${rawToken}`;
+    sendPasswordResetEmail(input.email, resetUrl).catch((err) => {
+      console.error("[Mailer] Failed to send password reset email:", err);
+    });
     if (config.NODE_ENV === "development") {
       console.log(`\n============================================================`);
       console.log(`📨 [DEV EMAIL SIMULATOR] Password Reset`);
