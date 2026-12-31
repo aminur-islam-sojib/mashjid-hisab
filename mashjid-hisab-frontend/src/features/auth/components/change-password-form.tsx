@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { changePasswordSchema, ChangePasswordFormData } from "../validation";
 import { apiClient, ApiError } from "@/lib/api-client";
+import { setAuthToken } from "@/lib/auth-token";
 import { useAuth } from "@/providers/auth-provider";
 
 export function ChangePasswordForm() {
@@ -37,10 +38,14 @@ export function ChangePasswordForm() {
   const onSubmit = async (data: ChangePasswordFormData) => {
     setIsSubmitting(true);
     try {
-      await apiClient.patch("/auth/change-password", {
+      const res = await apiClient.patch<{ accessToken?: string; refreshToken?: string }>("/auth/change-password", {
         currentPassword: data.currentPassword,
         newPassword: data.newPassword,
       });
+
+      if (res?.accessToken) {
+        setAuthToken(res.accessToken, res.refreshToken);
+      }
 
       toast.success("Password changed successfully!", {
         description: "Your permanent password has been updated.",
