@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { MarketingNavbar } from "@/components/marketing/navbar";
 import { MarketingHero } from "@/components/marketing/hero";
 import { MarketingFeatures } from "@/components/marketing/features";
-import { MarketingGovernance } from "@/components/marketing/governance";
 import { MarketingWorkflow } from "@/components/marketing/workflow";
+import { MarketingGovernance } from "@/components/marketing/governance";
 import { MarketingTransparencySpotlight } from "@/components/marketing/transparency-spotlight";
 import { MarketingFaq } from "@/components/marketing/faq";
 import { MarketingCta } from "@/components/marketing/cta";
@@ -22,8 +22,8 @@ export default function RootHomePage() {
       <main className="flex-1">
         <MarketingHero />
         <MarketingFeatures />
-        <MarketingGovernance />
         <MarketingWorkflow />
+        <MarketingGovernance />
         <MarketingTransparencySpotlight />
         <MarketingFaq />
         <MarketingCta />
