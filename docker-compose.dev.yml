@@ -1,0 +1,30 @@
+# Local hot-reload Docker Compose override (all local — never calls Render/Vercel).
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+  backend:
+    environment:
+      NODE_ENV: development
+      CLIENT_URL: http://localhost:3000
+    volumes:
+      - ./mashjid-hisab-backend:/app
+      - /app/node_modules
+      - backend_uploads:/app/uploads
+    command: ["sh", "-c", "npx prisma generate && npx prisma migrate deploy && npm run dev"]
+
+  frontend:
+    build:
+      target: deps
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_URL: /api
+      BACKEND_ORIGIN: http://backend:5000
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./mashjid-hisab-frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: ["npm", "run", "dev"]

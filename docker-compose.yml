@@ -59,7 +59,8 @@ services:
       context: ./mashjid-hisab-frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+        BACKEND_ORIGIN: ${BACKEND_ORIGIN:-http://backend:5000}
     container_name: mashjid-frontend
     restart: unless-stopped
     depends_on:
@@ -67,7 +68,8 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api}
+      BACKEND_ORIGIN: ${BACKEND_ORIGIN:-http://backend:5000}
     ports:
       - "3000:3000"
     networks:
