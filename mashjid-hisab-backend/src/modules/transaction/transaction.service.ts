@@ -1389,6 +1389,7 @@ export async function rejectTransaction(
       },
     });
 
+    const notificationMessage = `Your donation entry for ${updated.amount} poisha was rejected: ${input.reason}`;
     // TODO: Wire real notification delivery for rejected donation entries.
 
     await recordAuditLog(prisma, {
@@ -1490,6 +1491,7 @@ export async function rejectTransaction(
       },
     });
 
+    const notificationMessage = `Your expense entry to '${updated.payee}' for ${updated.amount} poisha was rejected: ${input.reason}`;
     // TODO: Wire real notification delivery for rejected expense entries.
 
     await recordAuditLog(prisma, {
