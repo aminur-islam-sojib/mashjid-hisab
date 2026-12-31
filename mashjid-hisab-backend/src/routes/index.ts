@@ -25,6 +25,7 @@ import { publicInviteLinkRouter } from "../modules/invite-link/invite-link.route
 import attachmentRouter from "../modules/attachment/attachment.routes.js";
 import auditRouter from "../modules/audit/audit.routes.js";
 import { publicReceiptRouter } from "../modules/transparency/transparency.routes.js";
+import superAdminRouter from "../modules/super-admin/super-admin.routes.js";
 
 const apiRouter: Router = Router();
 
@@ -47,6 +48,7 @@ apiRouter.use("/reports", reportRouter);
 apiRouter.use("/periods", periodRouter);
 apiRouter.use("/attachments", attachmentRouter);
 apiRouter.use("/audit-logs", auditRouter);
+apiRouter.use("/super-admin", superAdminRouter);
 
 // Public routes (transparency, public mosque profile, donation summaries, invite links, receipt verification)
 const publicRouter: Router = Router();
