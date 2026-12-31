@@ -13,7 +13,8 @@ import { Card } from "@/components/ui/card";
 import { apiClient } from "@/lib/api-client";
 import { useAuth } from "@/providers/auth-provider";
 import { MosqueBasic } from "@/types/auth";
-import { MembershipStatus } from "@/types/api";
+import { MembershipStatus, Role } from "@/types/api";
+import { getRoleHome } from "@/lib/roles";
 
 interface UserMosqueItem extends MosqueBasic {
   membershipRole?: string;
@@ -101,7 +102,12 @@ export function MosquePicker() {
                         );
                         return;
                       }
-                      router.push(`/mosques/${mosque.id}/dashboard`);
+                      router.push(
+                        getRoleHome(
+                          mosque.id,
+                          (mosque.membershipRole as Role) || null
+                        )
+                      );
                     }}
                     className={`p-4 rounded-xl border transition-all flex items-center justify-between group ${
                       isArchived

@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { registerSchema, RegisterFormData } from "../validation";
 import { apiClient, ApiError } from "@/lib/api-client";
+import { setAuthToken } from "@/lib/auth-token";
 import { useAuth } from "@/providers/auth-provider";
 
 export function RegisterForm() {
@@ -39,13 +40,17 @@ export function RegisterForm() {
   const onSubmit = async (data: RegisterFormData) => {
     setIsSubmitting(true);
     try {
-      await apiClient.post("/auth/register", {
+      const res = await apiClient.post<{ accessToken?: string; refreshToken?: string }>("/auth/register", {
         name: data.name,
         email: data.email,
         phone: data.phone ? data.phone : undefined,
         password: data.password,
         locale: data.locale,
       });
+
+      if (res?.accessToken) {
+        setAuthToken(res.accessToken, res.refreshToken);
+      }
 
       toast.success("Account created successfully!", {
         description: "Please check your email for verification.",

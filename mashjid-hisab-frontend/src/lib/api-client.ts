@@ -1,4 +1,10 @@
 import { ApiErrorResponse, ApiSuccessResponse, ValidationIssue } from "../types/api";
+import {
+  getAuthToken,
+  getRefreshToken,
+  setAuthToken,
+  clearAuthTokens,
+} from "./auth-token";
 
 const API_BASE_URL =
   process.env["NEXT_PUBLIC_API_URL"] || "http://localhost:5000/api";
@@ -73,6 +79,12 @@ async function request<T>(
     headers.set("Content-Type", "application/json");
   }
 
+  // Bearer token injection for cross-domain API authentication
+  const token = getAuthToken();
+  if (token && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
   // Tenant resolution: attach x-mosque-id header if available
   const tenantId = options.mosqueId ?? activeMosqueId;
   if (tenantId && !headers.has("x-mosque-id")) {
@@ -114,23 +126,45 @@ async function request<T>(
       isRefreshing = true;
 
       try {
+        const refreshToken = getRefreshToken();
+        const refreshHeaders: Record<string, string> = {
+          "Content-Type": "application/json",
+        };
+        if (refreshToken) {
+          refreshHeaders["x-refresh-token"] = refreshToken;
+        }
+
         const refreshResponse = await fetch(`${API_BASE_URL}/auth/refresh`, {
           method: "POST",
           credentials: "include",
-          headers: { "Content-Type": "application/json" },
+          headers: refreshHeaders,
+          body: refreshToken ? JSON.stringify({ refreshToken }) : undefined,
         });
 
         if (refreshResponse.ok) {
+          try {
+            const refreshData = (await refreshResponse.json()) as {
+              data?: { accessToken?: string };
+            };
+            const newAccessToken = refreshData?.data?.accessToken;
+            if (newAccessToken) {
+              setAuthToken(newAccessToken, refreshToken || undefined);
+            }
+          } catch {
+            // Token parse error
+          }
           isRefreshing = false;
           onRefreshed("refreshed");
           // Retry the original request
           return request<T>(endpoint, { ...options, skipAuthRefresh: true });
         } else {
+          clearAuthTokens();
           isRefreshing = false;
           onRefreshed(null);
           onUnauthorizedCallback?.();
         }
       } catch {
+        clearAuthTokens();
         isRefreshing = false;
         onRefreshed(null);
         onUnauthorizedCallback?.();

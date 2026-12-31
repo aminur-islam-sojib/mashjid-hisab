@@ -57,5 +57,6 @@ export interface LoginResponseData {
   activeMosqueId: string | null;
   role: Role | null;
   accessToken: string;
+  refreshToken?: string;
 }
 
