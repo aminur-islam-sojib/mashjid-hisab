@@ -24,7 +24,7 @@ export function MarketingHero() {
         : "/mosques";
 
   return (
-    <section className="relative overflow-hidden min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
+    <section className="relative overflow-hidden min-h-screen sm:min-h-screen lg:min-h-screen flex items-center">
       {/* Full-bleed background artwork matching the golden dusk reference */}
       <Image
         src="/images/hero-mosque-bg.png"
@@ -38,11 +38,11 @@ export function MarketingHero() {
       {/* Soft readability scrim — subtle on desktop light mode, stronger on mobile & dark mode */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#f8fbf8]/90 via-[#f8fbf8]/65 to-transparent lg:from-[#f8fbf8]/35 lg:via-transparent lg:to-transparent dark:from-background/95 dark:via-background/80 dark:to-background/30 pointer-events-none"
+        className="absolute inset-0 bg-linear-to-r from-[#f8fbf8]/90 via-[#f8fbf8]/65 to-transparent lg:from-[#f8fbf8]/35 lg:via-transparent lg:to-transparent dark:from-background/95 dark:via-background/80 dark:to-background/30 pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div className="max-w-xl space-y-6">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8  sm:py-20 lg:py-24">
+        <div className=" space-y-6  pb-20">
           {/* Eyebrow Pill Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e3f0e9]/95 dark:bg-emerald-950/70 text-[#0b5a42] dark:text-emerald-300 border border-[#cce2d7] dark:border-emerald-800/60 text-xs sm:text-sm font-medium shadow-xs backdrop-blur-xs">
             <Landmark className="w-3.5 h-3.5 shrink-0" />
@@ -50,7 +50,7 @@ export function MarketingHero() {
           </div>
 
           {/* Main Headline — uses existing project font-heading (no new font loaded) */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight font-heading text-[#0c231c] dark:text-foreground leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight font-serif text-[#0c231c] dark:text-foreground leading-[1.1]">
             Manage Your Masjid
             <span className="block italic text-[#055b42] dark:text-emerald-400 mt-1">
               Smarter &amp; Together
