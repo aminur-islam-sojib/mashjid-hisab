@@ -1,119 +1,175 @@
 import * as React from "react";
 import {
-  XCircle,
-  CheckCircle2,
-  ShieldAlert,
   ShieldCheck,
+  Users,
+  TrendingUp,
+  FileText,
+  Landmark,
+  BarChart3,
+  Clock,
+  CheckCircle2,
 } from "lucide-react";
 
-const COMPARISONS = [
+const HIGHLIGHTS = [
   {
-    before: "Solo custody of cash boxes & checks",
-    after: "Maker-checker approval before release",
+    icon: ShieldCheck,
+    title: "Dual-Control Approvals",
+    description: "Every disbursement requires maker-checker sign-off.",
   },
   {
-    before: "Zakat mixed into general accounts",
-    after: "Isolated sub-ledgers per fund",
+    icon: Users,
+    title: "Role-Based Access",
+    description: "Admin, Treasurer, Committee, Staff & Member views.",
   },
   {
-    before: "Unwitnessed post-Jummah cash counts",
-    after: "Multi-witness frozen count records",
+    icon: TrendingUp,
+    title: "Segregated Funds",
+    description: "Strict isolation for Zakat, Sadaqah & Building funds.",
   },
   {
-    before: "Misplaced paper receipts & AGM disputes",
-    after: "Verifiable receipts & open public portal",
+    icon: FileText,
+    title: "Immutable Audit Log",
+    description: "Track who recorded, approved, or voided every entry.",
   },
 ];
 
-const ROLES = [
-  { name: "Mosque Admin", desc: "Governance, users & final approvals" },
-  { name: "Treasurer", desc: "Accounts, ledgers & bank transfers" },
-  { name: "Committee", desc: "Audit oversight & period reviews" },
-  { name: "Staff / Collector", desc: "Donation entry & box count witness" },
-  { name: "Congregation", desc: "Giving history & verified receipts" },
-];
+const BAR_HEIGHTS = [38, 56, 46, 72, 60, 84, 68, 92, 76, 88];
 
 export function MarketingGovernance() {
   return (
-    <section id="governance" className="py-16 sm:py-24 bg-background">
+    <section
+      id="governance"
+      className="relative overflow-hidden py-16 sm:py-24 bg-[#fafcfa] dark:bg-background"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-bold text-primary">
-            Amanah &amp; Governance
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground">
-            From Paper Books to Structural Accountability
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Protect committee members and build congregation trust with clear separation of duties.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left: Elevated Dashboard Preview Card matching mockup */}
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="relative w-full max-w-lg">
+              {/* Decorative mint arch behind the dashboard card */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-6 -top-6 w-56 h-72 rounded-t-full bg-gradient-to-b from-[#d8ebe1] to-transparent dark:from-emerald-950/60 dark:to-transparent"
+              />
 
-        {/* Compact Comparison */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 max-w-4xl mx-auto">
-          <div className="p-6 rounded-2xl border border-destructive/20 bg-destructive/5 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center shrink-0">
-                <ShieldAlert className="w-4 h-4" />
+              {/* Dashboard App Frame */}
+              <div className="relative rounded-2xl border border-border/80 bg-card shadow-xl overflow-hidden flex md:-rotate-1 hover:rotate-0 transition-transform duration-300">
+                {/* Mini emerald sidebar */}
+                <div className="w-12 sm:w-14 bg-[#065a42] text-white/80 flex flex-col items-center py-4 gap-4 shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center text-white">
+                    <Landmark className="w-4 h-4" />
+                  </div>
+                  <BarChart3 className="w-4 h-4 text-white" />
+                  <Users className="w-4 h-4 opacity-70" />
+                  <ShieldCheck className="w-4 h-4 opacity-70" />
+                  <FileText className="w-4 h-4 opacity-70" />
+                </div>
+
+                {/* Main mock dashboard body */}
+                <div className="flex-1 p-4 sm:p-5 space-y-4">
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-border/60">
+                    <div>
+                      <p className="text-xs sm:text-sm font-bold text-foreground">
+                        Baitun Noor Jame Mosque
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">
+                        Live Treasury &amp; Dual-Control Overview
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                      Audit Active
+                    </span>
+                  </div>
+
+                  {/* Mini KPI row */}
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <div className="p-2.5 rounded-xl bg-muted/40 border border-border/50">
+                      <p className="text-[10px] text-muted-foreground">Treasury</p>
+                      <p className="text-xs sm:text-sm font-bold font-heading text-foreground mt-0.5">
+                        ৳ 1.84L
+                      </p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-muted/40 border border-border/50">
+                      <p className="text-[10px] text-muted-foreground">Zakat Fund</p>
+                      <p className="text-xs sm:text-sm font-bold font-heading text-[#065a42] dark:text-emerald-400 mt-0.5">
+                        ৳ 42.5K
+                      </p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/50 dark:border-amber-800/40">
+                      <p className="text-[10px] text-amber-700 dark:text-amber-300 flex items-center gap-1">
+                        <Clock className="w-2.5 h-2.5" /> Queue
+                      </p>
+                      <p className="text-xs sm:text-sm font-bold font-heading text-amber-800 dark:text-amber-200 mt-0.5">
+                        2 Pending
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Mini emerald bar chart */}
+                  <div className="p-3 rounded-xl bg-background border border-border/60">
+                    <div className="flex items-center justify-between text-[11px] mb-3">
+                      <span className="font-semibold text-foreground">Monthly Collections</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-medium">+14.2%</span>
+                    </div>
+                    <div className="flex items-end justify-between gap-1.5 h-24">
+                      {BAR_HEIGHTS.map((h, i) => (
+                        <div
+                          key={i}
+                          className="flex-1 rounded-t-sm bg-gradient-to-t from-[#065a42] to-[#3aa585] dark:from-emerald-700 dark:to-emerald-400"
+                          style={{ height: `${h}%` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Footer badge */}
+                  <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>Maker-checker policy enforced on all expenses</span>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-base font-bold text-foreground">Traditional Paper Process</h3>
             </div>
-            <ul className="space-y-3 text-sm text-foreground/85">
-              {COMPARISONS.map((row) => (
-                <li key={row.before} className="flex items-center gap-2.5">
-                  <XCircle className="w-4 h-4 text-destructive shrink-0" />
-                  <span>{row.before}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="p-6 rounded-2xl border border-primary/30 bg-secondary/15 space-y-4 shadow-xs">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <h3 className="text-base font-bold text-foreground">With Mosque Management</h3>
-            </div>
-            <ul className="space-y-3 text-sm text-foreground/85">
-              {COMPARISONS.map((row) => (
-                <li key={row.after} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                  <span>{row.after}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Roles Strip */}
-        <div className="mt-10 p-6 rounded-2xl border border-border/70 bg-card max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-border/60">
-            <div>
-              <h4 className="text-base font-bold text-foreground">
-                Role-Based Separation of Duties (RBAC)
-              </h4>
-              <p className="text-xs text-muted-foreground">
-                Every user only accesses what their role requires.
+          {/* Right: Heading + 2x2 Feature Cards */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-3">
+              <span className="text-xs uppercase tracking-widest font-bold text-primary">
+                Amanah &amp; Governance
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground leading-tight">
+                Structural Accountability Built Into Every Screen
+              </h2>
+              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                Replace paper registers and single-key custody with clear separation of duties,
+                live balances, and tamper-proof audit logs.
               </p>
             </div>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary text-primary border border-primary/20 w-fit">
-              Least-Privilege Security
-            </span>
-          </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5 text-center">
-            {ROLES.map((role, idx) => (
-              <div
-                key={role.name}
-                className={`p-3 rounded-xl bg-background border border-border/50 space-y-1 ${
-                  idx === ROLES.length - 1 ? "col-span-2 sm:col-span-1" : ""
-                }`}
-              >
-                <p className="text-xs font-bold text-foreground">{role.name}</p>
-                <p className="text-[11px] text-muted-foreground leading-snug">{role.desc}</p>
-              </div>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {HIGHLIGHTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="p-4 sm:p-5 rounded-2xl bg-card border border-border/70 shadow-xs hover:border-primary/35 transition-colors flex items-start gap-3.5"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1 min-w-0">
+                      <h3 className="text-sm font-bold font-heading text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

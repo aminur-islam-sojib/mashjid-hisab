@@ -1,102 +1,134 @@
 import * as React from "react";
+import Image from "next/image";
 import {
-  ShieldCheck,
-  PiggyBank,
-  Receipt,
   Users,
-  Eye,
-  FileCheck,
+  TrendingUp,
+  FileText,
+  HeartHandshake,
+  Receipt,
+  ShieldCheck,
 } from "lucide-react";
-import { Card } from "@/components/ui/card";
+
+const FEATURES = [
+  {
+    icon: Users,
+    title: "Members & Families",
+    description: "Organize households, Chanda plans, and committee roles.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Live Fund Tracking",
+    description: "Monitor General, Zakat, and Building balances in real time.",
+  },
+  {
+    icon: FileText,
+    title: "Audit-Ready Ledgers",
+    description: "Record every donation, expense, and transfer cleanly.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Zakat Isolation",
+    description: "Keep restricted charity funds strictly separated.",
+  },
+  {
+    icon: Receipt,
+    title: "Jummah Box Counts",
+    description: "Multi-witness note-by-note cash counting sessions.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Dual-Control Safety",
+    description: "Maker-checker approval before funds leave the treasury.",
+  },
+];
 
 export function MarketingFeatures() {
-  const features = [
-    {
-      icon: ShieldCheck,
-      title: "Dual-Control Approvals",
-      badge: "Governance",
-      description:
-        "Staff and treasurer expenses require a second authorized sign-off before funds are disbursed.",
-    },
-    {
-      icon: PiggyBank,
-      title: "Isolated Zakat & Funds",
-      badge: "Shariah Compliant",
-      description:
-        "Keep Zakat, Sadaqah, and Building funds in segregated sub-ledgers so restricted money is never commingled.",
-    },
-    {
-      icon: Receipt,
-      title: "Jummah Box Counting",
-      badge: "Cash Custody",
-      description:
-        "Log note-by-note cash counts with multi-witness signatures before posting directly to mosque accounts.",
-    },
-    {
-      icon: Users,
-      title: "Chanda & Member Dues",
-      badge: "Subscriptions",
-      description:
-        "Manage member families, monthly Chanda dues, and project pledges with clear payment statuses.",
-    },
-    {
-      icon: FileCheck,
-      title: "Verifiable Digital Receipts",
-      badge: "Audit Integrity",
-      description:
-        "Issue receipts with unique verification codes donors can authenticate online in seconds.",
-    },
-    {
-      icon: Eye,
-      title: "Public Transparency Portal",
-      badge: "Donor Trust",
-      description:
-        "Share read-only fund balances, monthly summaries, and campaign progress without exposing private donor details.",
-    },
-  ];
-
   return (
-    <section id="features" className="py-16 sm:py-24 bg-secondary/20 border-y border-border/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-bold text-primary">
-            Purpose-Built For Masjids
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground">
-            Everything Your Committee Needs to Uphold Amanah
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Built specifically for Islamic governance, cash collections, restricted charity funds,
-            and community trust.
-          </p>
-        </div>
+    <section
+      id="features"
+      className="relative overflow-hidden py-16 sm:py-24 bg-[#fafcfa] dark:bg-background"
+    >
+      {/* Subtle decorative arch silhouettes on the top-left matching the mockup */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 left-8 w-44 h-64 rounded-t-full bg-[#e6f1eb]/45 dark:bg-emerald-950/20 blur-xs"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-4 left-40 w-28 h-48 rounded-t-full bg-[#e6f1eb]/30 dark:bg-emerald-950/15"
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-12">
-          {features.map((feat) => {
-            const Icon = feat.icon;
-            return (
-              <Card
-                key={feat.title}
-                className="p-6 hover:border-primary/40 hover:shadow-md transition-all duration-200 group bg-card"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="w-11 h-11 rounded-xl bg-secondary text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                    <Icon className="w-5 h-5" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Heading + 3x2 Compact Icon Cards */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-3 max-w-xl">
+              <span className="text-xs uppercase tracking-widest font-bold text-primary">
+                Purpose-Built For Masjids
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground leading-tight">
+                Everything Your Committee Needs to Uphold Amanah
+              </h2>
+              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                Designed around Islamic governance, cash custody, restricted charity funds, and
+                community trust.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {FEATURES.map((feat) => {
+                const Icon = feat.icon;
+                return (
+                  <div
+                    key={feat.title}
+                    className="group p-5 rounded-2xl bg-card border border-border/70 shadow-xs hover:shadow-md hover:border-primary/35 transition-all duration-200 flex flex-col items-start gap-3"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center group-hover:bg-[#065a42] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-sm font-bold font-heading text-foreground">
+                        {feat.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {feat.description}
+                      </p>
+                    </div>
                   </div>
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-secondary text-primary border border-primary/20">
-                    {feat.badge}
-                  </span>
-                </div>
+                );
+              })}
+            </div>
+          </div>
 
-                <h3 className="text-base sm:text-lg font-bold font-heading text-foreground mt-4 mb-2">
-                  {feat.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {feat.description}
-                </p>
-              </Card>
-            );
-          })}
+          {/* Right: Pointed-Arch Framed Mosque Visual */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-md aspect-[4/4.3]">
+              {/* Soft outer mint arch halo */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 rounded-t-[240px] rounded-b-[48px] bg-gradient-to-b from-[#dcece4] to-transparent dark:from-emerald-950/50 dark:to-transparent"
+              />
+              {/* Main arched photo container */}
+              <div className="relative w-full h-full overflow-hidden rounded-t-[220px] rounded-b-[36px] border border-[#cde0d6] dark:border-emerald-900/50 shadow-lg bg-[#e8f2ec] dark:bg-card">
+                <Image
+                  src="/images/hero-mosque-bg.png"
+                  alt="Sunlit mosque architecture framed in an Islamic arch"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover object-[80%_35%] scale-125"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#065a42]/20 via-transparent to-transparent"
+                />
+              </div>
+              {/* Subtle geometric star accent */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-2 right-6 w-8 h-8 rotate-45 rounded-xs bg-[#dcece4]/90 dark:bg-emerald-900/50 border border-[#c2dcd0]/70 dark:border-emerald-800/60"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
