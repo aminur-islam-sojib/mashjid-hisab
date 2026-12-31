@@ -62,6 +62,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/mosques", "/mosques/:path*", "/change-password"],
+  matcher: ["/mosques", "/mosques/:path*", "/super-admin", "/super-admin/:path*", "/change-password"],
 };
 
