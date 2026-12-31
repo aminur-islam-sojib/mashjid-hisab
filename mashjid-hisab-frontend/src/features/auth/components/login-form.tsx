@@ -169,9 +169,9 @@ export function LoginForm() {
           <h1 className="text-2xl font-bold font-heading text-foreground tracking-tight">
             Sign In to Mosque Management
           </h1>
-          <p className="text-xs text-muted-foreground mt-1.5">
+          {/* <p className="text-xs text-muted-foreground mt-1.5">
             Enter your email or phone number to access your account.
-          </p>
+          </p> */}
         </div>
 
         {/* Account Status Alert Banner */}
@@ -252,13 +252,9 @@ export function LoginForm() {
 
         {/* Showcase Demo Access */}
         <div className="mt-6 pt-6 border-t border-border/80">
-          <p className="text-xs font-semibold text-foreground mb-1">
+          <p className="text-xs font-semibold text-foreground mb-2">
             Explore Demo by Role
           </p>
-          <p className="text-[11px] text-muted-foreground mb-3">
-            Pick a role to sign in instantly and preview the showcase app.
-          </p>
-
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <select
@@ -298,9 +294,9 @@ export function LoginForm() {
             </Button>
           </div>
 
-          <p className="text-[11px] text-muted-foreground mt-2">
+          {/* <p className="text-[11px] text-muted-foreground mt-2">
             {activeDemoRole.description} ({activeDemoRole.email})
-          </p>
+          </p> */}
         </div>
 
         {/* Bottom register link */}
