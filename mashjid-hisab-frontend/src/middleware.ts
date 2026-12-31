@@ -11,7 +11,8 @@ interface TokenPayload {
 
 function parseJwtPayload(token: string): TokenPayload | null {
   try {
-    const parts = token.split(".");
+    const raw = decodeURIComponent(token);
+    const parts = raw.split(".");
     if (parts.length !== 3) return null;
     const jsonStr = Buffer.from(parts[1], "base64url").toString("utf8");
     return JSON.parse(jsonStr);
@@ -38,7 +39,13 @@ export function middleware(request: NextRequest) {
     loginUrl.pathname = "/login";
     const redirectTarget = pathname + search;
     loginUrl.search = `redirect=${encodeURIComponent(redirectTarget || "/")}`;
-    return NextResponse.redirect(loginUrl);
+    const response = NextResponse.redirect(loginUrl);
+    if (token) {
+      response.cookies.delete("accessToken");
+      response.cookies.delete("access_token");
+      response.cookies.delete("token");
+    }
+    return response;
   }
 
   // 2. Authenticated users who must change password -> redirect to /change-password

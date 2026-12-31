@@ -111,6 +111,7 @@ export const register = catchAsync(async (req: Request, res: Response) => {
       user: result.user,
       memberships: result.memberships,
       accessToken: result.accessToken,
+      refreshToken: result.refreshToken,
     },
     dev: {
       emailVerifyToken: result.emailVerifyToken,
@@ -142,6 +143,7 @@ export const login = catchAsync(async (req: Request, res: Response) => {
       activeMosqueId: result.activeMosqueId,
       role: result.role,
       accessToken: result.accessToken,
+      refreshToken: result.refreshToken,
     },
   });
 });
@@ -311,6 +313,7 @@ export const changePassword = catchAsync(async (req: Request, res: Response) => 
     data: {
       user: result.user,
       accessToken: result.accessToken,
+      refreshToken: result.refreshToken,
     },
   });
 });

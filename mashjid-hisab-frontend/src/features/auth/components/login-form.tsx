@@ -14,6 +14,7 @@ import { Card } from "@/components/ui/card";
 import { useAuth } from "@/providers/auth-provider";
 import { loginSchema, LoginFormData } from "../validation";
 import { ApiError } from "@/lib/api-client";
+import { getRoleHome } from "@/lib/roles";
 
 export function LoginForm() {
   const router = useRouter();
@@ -50,10 +51,17 @@ export function LoginForm() {
         return;
       }
 
-      if (redirectUrl) {
+      // Sanitize redirectUrl so it cannot redirect to public marketing or loop back to login
+      const hasValidRedirect =
+        redirectUrl &&
+        redirectUrl !== "/" &&
+        !redirectUrl.startsWith("/login") &&
+        !redirectUrl.startsWith("/register");
+
+      if (hasValidRedirect) {
         router.push(redirectUrl);
       } else if (result.activeMosqueId) {
-        router.push(`/mosques/${result.activeMosqueId}/dashboard`);
+        router.push(getRoleHome(result.activeMosqueId, result.role));
       } else {
         router.push("/mosques");
       }
