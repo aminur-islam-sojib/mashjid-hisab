@@ -1,4 +1,7 @@
+"use client";
+
 import * as React from "react";
+import { motion } from "framer-motion";
 import {
   ShieldCheck,
   Users,
@@ -9,6 +12,13 @@ import {
   Clock,
   CheckCircle2,
 } from "lucide-react";
+import {
+  EASE_CALM,
+  VIEWPORT_ONCE,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "./motion-primitives";
 
 const HIGHLIGHTS = [
   {
@@ -43,17 +53,22 @@ export function MarketingGovernance() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left: Elevated Dashboard Preview Card matching mockup */}
+          {/* Left: Elevated Dashboard Preview Card */}
           <div className="lg:col-span-6 flex justify-center">
             <div className="relative w-full max-w-lg">
-              {/* Decorative mint arch behind the dashboard card */}
               <div
                 aria-hidden="true"
                 className="absolute -left-6 -top-6 w-56 h-72 rounded-t-full bg-gradient-to-b from-[#d8ebe1] to-transparent dark:from-emerald-950/60 dark:to-transparent"
               />
 
-              {/* Dashboard App Frame */}
-              <div className="relative rounded-2xl border border-border/80 bg-card shadow-xl overflow-hidden flex md:-rotate-1 hover:rotate-0 transition-transform duration-300">
+              <motion.div
+                initial={{ opacity: 0, y: 28, rotate: -3 }}
+                whileInView={{ opacity: 1, y: 0, rotate: -1 }}
+                whileHover={{ rotate: 0, y: -4 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.65, ease: EASE_CALM }}
+                className="relative rounded-2xl border border-border/80 bg-card shadow-xl overflow-hidden flex"
+              >
                 {/* Mini emerald sidebar */}
                 <div className="w-12 sm:w-14 bg-[#065a42] text-white/80 flex flex-col items-center py-4 gap-4 shrink-0">
                   <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center text-white">
@@ -105,7 +120,7 @@ export function MarketingGovernance() {
                     </div>
                   </div>
 
-                  {/* Mini emerald bar chart */}
+                  {/* Animated growing emerald bar chart */}
                   <div className="p-3 rounded-xl bg-background border border-border/60">
                     <div className="flex items-center justify-between text-[11px] mb-3">
                       <span className="font-semibold text-foreground">Monthly Collections</span>
@@ -113,28 +128,35 @@ export function MarketingGovernance() {
                     </div>
                     <div className="flex items-end justify-between gap-1.5 h-24">
                       {BAR_HEIGHTS.map((h, i) => (
-                        <div
+                        <motion.div
                           key={i}
-                          className="flex-1 rounded-t-sm bg-gradient-to-t from-[#065a42] to-[#3aa585] dark:from-emerald-700 dark:to-emerald-400"
+                          initial={{ scaleY: 0 }}
+                          whileInView={{ scaleY: 1 }}
+                          viewport={VIEWPORT_ONCE}
+                          transition={{
+                            duration: 0.55,
+                            delay: 0.15 + i * 0.05,
+                            ease: EASE_CALM,
+                          }}
+                          className="flex-1 rounded-t-sm origin-bottom bg-gradient-to-t from-[#065a42] to-[#3aa585] dark:from-emerald-700 dark:to-emerald-400"
                           style={{ height: `${h}%` }}
                         />
                       ))}
                     </div>
                   </div>
 
-                  {/* Footer badge */}
                   <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span>Maker-checker policy enforced on all expenses</span>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
 
           {/* Right: Heading + 2x2 Feature Cards */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-3">
+            <Reveal className="space-y-3">
               <span className="text-xs uppercase tracking-widest font-bold text-primary">
                 Amanah &amp; Governance
               </span>
@@ -145,31 +167,30 @@ export function MarketingGovernance() {
                 Replace paper registers and single-key custody with clear separation of duties,
                 live balances, and tamper-proof audit logs.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <StaggerGroup stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {HIGHLIGHTS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.title}
-                    className="p-4 sm:p-5 rounded-2xl bg-card border border-border/70 shadow-xs hover:border-primary/35 transition-colors flex items-start gap-3.5"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" />
+                  <StaggerItem key={item.title}>
+                    <div className="h-full p-4 sm:p-5 rounded-2xl bg-card border border-border/70 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-primary/35 transition-all flex items-start gap-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-[#e7f3ed] dark:bg-emerald-950/60 text-[#065a42] dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="space-y-1 min-w-0">
+                        <h3 className="text-sm font-bold font-heading text-foreground">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-1 min-w-0">
-                      <h3 className="text-sm font-bold font-heading text-foreground">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </div>
       </div>

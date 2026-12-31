@@ -8,6 +8,7 @@ import { MarketingTransparencySpotlight } from "@/components/marketing/transpare
 import { MarketingFaq } from "@/components/marketing/faq";
 import { MarketingCta } from "@/components/marketing/cta";
 import { MarketingFooter } from "@/components/marketing/footer";
+import { MarketingMotionProvider } from "@/components/marketing/motion-provider";
 
 export const metadata: Metadata = {
   title: "Mosque Management — Modern Financial Governance & Amanah for Masjids",
@@ -17,18 +18,20 @@ export const metadata: Metadata = {
 
 export default function RootHomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-primary/20 selection:text-primary">
-      <MarketingNavbar />
-      <main className="flex-1">
-        <MarketingHero />
-        <MarketingFeatures />
-        <MarketingWorkflow />
-        <MarketingGovernance />
-        <MarketingTransparencySpotlight />
-        <MarketingFaq />
-        <MarketingCta />
-      </main>
-      <MarketingFooter />
-    </div>
+    <MarketingMotionProvider>
+      <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-primary/20 selection:text-primary">
+        <MarketingNavbar />
+        <main className="flex-1">
+          <MarketingHero />
+          <MarketingFeatures />
+          <MarketingWorkflow />
+          <MarketingGovernance />
+          <MarketingTransparencySpotlight />
+          <MarketingFaq />
+          <MarketingCta />
+        </main>
+        <MarketingFooter />
+      </div>
+    </MarketingMotionProvider>
   );
 }

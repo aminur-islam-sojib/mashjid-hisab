@@ -2,7 +2,9 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { EASE_CALM, VIEWPORT_ONCE, Reveal } from "./motion-primitives";
 
 const FAQS = [
   {
@@ -34,8 +36,14 @@ export function MarketingFaq() {
     <section id="faq" className="py-16 sm:py-24 bg-[#fafcfa] dark:bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Arched Mosque Visual matching mockup */}
-          <div className="hidden lg:flex lg:col-span-5 justify-center">
+          {/* Left: Arched Mosque Visual */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.65, ease: EASE_CALM }}
+            className="hidden lg:flex lg:col-span-5 justify-center"
+          >
             <div className="relative w-full max-w-sm aspect-[4/4.6]">
               <div
                 aria-hidden="true"
@@ -51,18 +59,18 @@ export function MarketingFaq() {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right: Clean Accordion List */}
+          {/* Right: Smooth AnimatePresence Accordion */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-2.5">
+            <Reveal className="space-y-2.5">
               <span className="text-xs uppercase tracking-widest font-bold text-primary">
                 Frequently Asked Questions
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading text-foreground">
                 Clear Answers for Trustees &amp; Treasurers
               </h2>
-            </div>
+            </Reveal>
 
             <div className="space-y-3">
               {FAQS.map((faq, idx) => {
@@ -85,11 +93,22 @@ export function MarketingFaq() {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3">
-                        {faq.a}
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          key="content"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: EASE_CALM }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 pb-4 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3">
+                            {faq.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
