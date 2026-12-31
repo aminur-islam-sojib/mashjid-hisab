@@ -111,6 +111,8 @@ export function LoginForm() {
 
       if (hasValidRedirect) {
         router.push(redirectUrl);
+      } else if (result.user.role === "SUPER_ADMIN" || result.role === "SUPER_ADMIN") {
+        router.push("/super-admin");
       } else if (result.activeMosqueId) {
         router.push(getRoleHome(result.activeMosqueId, result.role));
       } else {

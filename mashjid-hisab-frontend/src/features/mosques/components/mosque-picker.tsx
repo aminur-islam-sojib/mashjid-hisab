@@ -75,6 +75,28 @@ export function MosquePicker() {
             Choose a mosque to manage or register a new mosque community.
           </p>
 
+          {user?.role === "SUPER_ADMIN" && (
+            <Link
+              href="/super-admin"
+              className="mt-4 p-4 rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors flex items-center justify-between gap-3 group"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                  <Shield className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-semibold text-foreground">
+                    Super Admin Console
+                  </div>
+                  <p className="text-xs text-muted-foreground truncate">
+                    Manage all mosques, archive requests, and platform users
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          )}
+
           {isLoading ? (
             <div className="py-12 flex flex-col items-center justify-center space-y-3">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
